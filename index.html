@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GameVerse ‑ Universo Gamer</title>
+
+  <!-- Fuentes Google -->
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Roboto:wght@300;400;700&display=swap" rel="stylesheet" />
+
+  <!-- Estilos externos -->
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+  <!-- ===== Navegación ===== -->
+  <nav>
+    <div class="nav-container">
+      <a href="#inicio" class="brand">GameVerse</a>
+
+      <div class="nav-links" id="navLinks">
+        <a href="#juegos">Juegos</a>
+        <a href="#lanzamientos">Lanzamientos</a>
+        <a href="#acerca">Acerca</a>
+        <a href="#contacto">Contacto</a>
+        <a href="javascript:void(0)" id="darkToggle" title="Modo claro/oscuro">🌓</a>
+      </div>
+
+      <button class="burger" id="burgerBtn" aria-label="Menú">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ===== Hero ===== -->
+  <header id="inicio">
+    <div class="hero-content reveal">
+      <h1>Bienvenido a <span class="accent">GameVerse</span></h1>
+      <p>Noticias, reseñas y comunidad gamer en un solo lugar.</p>
+      <a href="#juegos" class="btn">Explorar juegos</a>
+    </div>
+  </header>
+
+  <!-- ===== Juegos ===== -->
+  <section id="juegos" class="container">
+    <h2 class="reveal">Juegos destacados</h2>
+
+    <div class="controls reveal" id="filterControls">
+      <button class="active" data-filter="all">Todos</button>
+      <button data-filter="accion">Acción</button>
+      <button data-filter="rpg">RPG</button>
+      <button data-filter="deportes">Deportes</button>
+    </div>
+
+    <div class="grid" id="gamesGrid"><!-- Tarjetas vía JS --></div>
+  </section>
+
+  <!-- ===== Lanzamientos ===== -->
+  <section id="lanzamientos" class="container">
+    <h2 class="reveal">Próximos lanzamientos</h2>
+    <div class="grid" id="launchGrid"><!-- Tarjetas vía JS --></div>
+  </section>
+
+  <!-- ===== Acerca ===== -->
+  <section id="acerca">
+    <div class="container reveal">
+      <h2>Acerca de GameVerse</h2>
+      <p>
+        Somos una comunidad apasionada por los videojuegos que comparte análisis,
+        avances y experiencias para conectar jugadores de todo el mundo.
+      </p>
+    </div>
+  </section>
+
+  <!-- ===== Contacto ===== -->
+  <section id="contacto" class="container">
+    <h2 class="reveal">Contacto</h2>
+    <form id="contactForm" class="reveal">
+      <input type="text" id="name" placeholder="Tu nombre" required />
+      <input type="email" id="email" placeholder="Tu correo" required />
+      <textarea id="message" placeholder="Mensaje" required></textarea>
+      <button type="submit" class="btn">Enviar</button>
+    </form>
+  </section>
+
+  <!-- ===== Footer ===== -->
+  <footer>
+    <p>&copy; <span id="year"></span> GameVerse. Todos los derechos reservados.</p>
+  </footer>
+
+  <!-- JavaScript externo -->
+  <script src="script.js" defer></script>
+</body>
+</html>

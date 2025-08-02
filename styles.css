@@ -1,0 +1,69 @@
+/* ===== Reset & Base ===== */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Roboto',sans-serif;background:#0e0e0e;color:#f0f0f0;line-height:1.6;scroll-behavior:smooth}
+img{max-width:100%;display:block;border-radius:.5rem}
+a{text-decoration:none;color:inherit}
+h1,h2,h3{font-family:'Orbitron',sans-serif}
+.accent{color:#ff4757}
+
+/* ===== Utilidades ===== */
+.container{width:90%;max-width:1200px;margin:auto;padding:2rem 0}
+.btn{display:inline-block;padding:.75rem 1.5rem;border-radius:.5rem;background:#ff4757;color:#fff;font-weight:700;cursor:pointer;transition:transform .2s}
+.btn:hover{transform:scale(1.05)}
+.grid{display:grid;gap:1.5rem}
+
+/* ===== Navegación ===== */
+nav{position:fixed;top:0;left:0;width:100%;background:#141414;padding:.75rem 0;z-index:1000;box-shadow:0 2px 6px rgba(0,0,0,.4)}
+.nav-container{display:flex;align-items:center;justify-content:space-between;width:90%;max-width:1200px;margin:auto}
+.brand{font-size:1.5rem;font-weight:700;color:#ff4757}
+.nav-links{display:flex;gap:1.5rem}
+.nav-links a{font-weight:500;position:relative}
+.nav-links a::after{content:\"\";position:absolute;bottom:-4px;left:0;width:0;height:2px;background:#ff4757;transition:width .3s}
+.nav-links a:hover::after{width:100%}
+.burger{display:none;flex-direction:column;gap:5px;background:transparent;border:none;cursor:pointer}
+.burger span{width:25px;height:3px;background:#fff;border-radius:3px}
+
+/* ===== Hero ===== */
+header{display:flex;align-items:center;justify-content:center;min-height:80vh;background:url('https://images.unsplash.com/photo-1605902711622-cfb43c44367f?auto=format&fit=crop&w=1350&q=80') center/cover no-repeat;position:relative}
+header::after{content:\"\";position:absolute;inset:0;background:rgba(0,0,0,.6)}
+.hero-content{position:relative;text-align:center;color:#fff}
+.hero-content h1{font-size:3rem;margin-bottom:1rem;text-shadow:0 2px 6px rgba(0,0,0,.7)}
+
+/* ===== Secciones ===== */
+.game-card,.launch-card{background:#1b1b1b;padding:1rem;border-radius:.75rem;transition:transform .3s,box-shadow .3s}
+.game-card:hover,.launch-card:hover{transform:translateY(-6px);box-shadow:0 6px 12px rgba(0,0,0,.6)}
+.game-card h3,.launch-card h3{margin:1rem 0 .5rem;font-size:1.25rem}
+.rating{color:#ffdd57;font-weight:700}
+.date{font-style:italic;color:#bbb}
+
+/* ===== Sección Acerca ===== */
+#acerca{background:#141414;padding:4rem 0}
+#acerca p{max-width:800px;margin:auto;margin-top:1rem;text-align:center}
+
+/* ===== Contacto ===== */
+#contacto form{display:grid;gap:1rem;max-width:600px;margin:auto}
+#contacto input,#contacto textarea{padding:.75rem;border:none;border-radius:.5rem;background:#1b1b1b;color:#fff;font-size:1rem}
+#contacto textarea{resize:vertical;min-height:150px}
+
+/* ===== Footer ===== */
+footer{background:#141414;text-align:center;padding:1rem 0;font-size:.9rem}
+
+/* ===== Animaciones ===== */
+.reveal{opacity:0;transform:translateY(40px);transition:opacity .6s,transform .6s}
+.reveal.visible{opacity:1;transform:none}
+
+/* ===== Responsive ===== */
+@media(max-width:768px){
+  .nav-links{position:fixed;top:60px;right:-100%;flex-direction:column;background:#141414;padding:1rem 2rem;width:200px;height:calc(100vh - 60px);transition:right .3s}
+  .nav-links.open{right:0}
+  .burger{display:flex}
+}
+@media(min-width:600px){
+  #gamesGrid,#launchGrid{grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
+}
+
+/* ===== Modo claro dinámico (se ajusta vía JS) ===== */
+body.light{background:#f4f4f4;color:#111}
+body.light nav{background:#fff}
+body.light .brand{color:#ff4757}
+body.light .game-card,body.light .launch-card,body.light #contacto input,body.light #contacto textarea{background:#fff;color:#111}
